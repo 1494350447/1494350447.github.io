@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <title>Lina · 项目图鉴</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=1.1.0">
+  <link rel="stylesheet" href="assets/styles.css?v=1.2.2">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -179,24 +179,25 @@
 
       <div class="projects-grid" id="projects-grid">
         <!-- 01 · Desktophelper -->
-        <a class="project-card project-card--hero reveal" style="--accent:#77a7ff;--accent2:#3af2cf;--delay:0ms"
+        <article class="project-card project-card--hero reveal" style="--accent:#77a7ff;--accent2:#3af2cf;--delay:0ms"
            data-categories="ai" data-title="Desktophelper" data-subtitle="桌面 AI 副驾 · 本地优先"
            data-tech="TypeScript Electron BM25 Local-first 转写 截图解题 知识库"
-           href="https://github.com/1494350447/desktophelper" target="_blank" rel="noopener"
-           aria-label="Desktophelper，桌面 AI 副驾，在 GitHub 查看仓库">
-          <div class="project-card__visual visual-desktophelper" aria-hidden="true">
+           aria-labelledby="project-dh-title">
+          <div class="project-card__visual visual-desktophelper" data-dh-demo>
             <div class="visual-desktophelper__beam"></div>
             <div class="dh-panel dh-panel--transcript">
               <div class="mini-bar">
                 <span class="rec-dot"></span>
                 <span>实时转写</span>
-                <span class="mini-bar__time">00:42</span>
+                <span class="mini-bar__time" data-dh-time>00:00</span>
               </div>
-              <div class="dh-waveform">
+              <div class="dh-waveform" data-dh-wave aria-hidden="true">
                 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
               </div>
-              <p class="dh-quote">“如果让你设计一个本地优先的 AI 助手……”</p>
-              <div class="dh-listening"><span></span> 正在聆听 · 实时转写</div>
+              <div class="dh-transcript-feed" data-dh-feed aria-live="polite">
+                <div class="dh-transcript-placeholder" data-dh-placeholder>点击播放，看本地副驾如何边听边答。</div>
+              </div>
+              <div class="dh-listening"><span></span><b data-dh-status>等待开始</b><em> · 模拟面试对话</em></div>
             </div>
             <div class="dh-panel dh-panel--answer">
               <div class="mini-bar">
@@ -204,24 +205,29 @@
                 <span>AI 副驾</span>
                 <span class="mini-pill">本地</span>
               </div>
-              <div class="dh-answer">
+              <div class="dh-answer" data-dh-answer aria-hidden="true">
                 <span style="width:92%"></span>
                 <span style="width:76%"></span>
                 <span style="width:86%"></span>
                 <span style="width:58%"></span>
               </div>
+              <div class="dh-answer-status" data-dh-answer-status>等待转写输入</div>
               <div class="dh-skills">
                 <span>实时转写</span><span>截图解题</span><span>BM25 知识库</span>
               </div>
             </div>
-            <span class="float-pill float-pill--secure"><i></i> 本地运行 · 无需订阅</span>
+            <div class="dh-controls micro-controls" role="group" aria-label="桌面副驾演示控制">
+              <button class="micro-btn micro-btn--primary" type="button" data-dh-toggle aria-label="播放转写演示">▶ 播放演示</button>
+              <button class="micro-btn" type="button" data-dh-speed aria-label="切换模拟语速，当前一倍速">1× 语速</button>
+            </div>
+            <span class="float-pill float-pill--secure"><i></i> 本地处理 · 数据不出本机</span>
           </div>
           <div class="project-card__body">
             <div class="project-card__meta">
               <span class="project-index">01</span>
               <span class="project-status project-status--featured">旗舰作品</span>
             </div>
-            <h3>Desktophelper</h3>
+            <h3 id="project-dh-title">Desktophelper</h3>
             <p class="project-tagline">你的桌面 AI 副驾，<span>本地优先。</span></p>
             <p class="project-desc">Electron + TypeScript 打造的实时面试辅助浮层：语音转写、自动回答、截图解题与本地 BM25 知识库。完全独立重写，无账号、无订阅、数据留在本机。</p>
             <ul class="tag-list" aria-label="技术栈">
@@ -229,42 +235,50 @@
             </ul>
             <div class="project-card__footer">
               <span class="project-lang"><i></i> TypeScript · 桌面应用</span>
-              <span class="project-repo">/desktophelper <span class="card-arrow">↗</span></span>
+              <a class="project-repo" href="https://github.com/1494350447/desktophelper" target="_blank" rel="noopener" aria-label="在 GitHub 查看 Desktophelper 仓库">/desktophelper <span class="card-arrow">↗</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
         <!-- 02 · install-ai-cli -->
-        <a class="project-card project-card--terminal reveal" style="--accent:#9bfb6b;--accent2:#28e0c0;--delay:80ms"
+        <article class="project-card project-card--terminal reveal" style="--accent:#9bfb6b;--accent2:#28e0c0;--delay:80ms"
            data-categories="dev" data-title="install-ai-cli" data-subtitle="国内网络下的一键 AI CLI 安装器"
            data-tech="Bash Shell npm mirror Node nvm dry-run Idempotent 安装器 CLI"
-           href="https://github.com/1494350447/install-ai-cli" target="_blank" rel="noopener"
-           aria-label="install-ai-cli，AI CLI 一键安装器，在 GitHub 查看仓库">
-          <div class="project-card__visual visual-terminal" aria-hidden="true">
-            <div class="terminal-window">
+           aria-labelledby="project-cli-title">
+          <div class="project-card__visual visual-terminal" data-terminal-demo>
+            <div class="terminal-window terminal-window--live">
               <div class="terminal-window__bar">
                 <span class="window-dots"><i></i><i></i><i></i></span>
                 <span>bash — install-ai-cli</span>
-                <span class="terminal-window__badge">zsh</span>
+                <span class="terminal-window__badge">交互演示</span>
               </div>
-              <div class="terminal-window__body">
+              <div class="terminal-window__body" data-terminal-output aria-live="polite">
+                <div class="t-muted">模拟终端 · 输入命令不会改动本机环境</div>
                 <div><span class="t-prompt">$</span> bash install-ai-cli.sh doctor</div>
                 <div class="t-muted">── 环境预检 ─────────────</div>
                 <div><span class="t-ok">✓</span> Node <span class="t-value">24.21.0</span> <span class="t-muted">就绪</span></div>
                 <div><span class="t-ok">✓</span> codex <span class="t-muted">已找到</span></div>
                 <div><span class="t-ok">✓</span> claude <span class="t-muted">已找到</span></div>
-                <div><span class="t-prompt">$</span> bash install-ai-cli.sh all<span class="t-cursor"></span></div>
-                <div class="t-success">✦ 已装 3 个工具 · 未改动全局 npm 配置</div>
               </div>
+              <form class="terminal-form" data-terminal-form autocomplete="off">
+                <label class="sr-only" for="cli-demo-input">输入模拟终端命令</label>
+                <span class="t-prompt" aria-hidden="true">$</span>
+                <input class="terminal-input" id="cli-demo-input" data-terminal-input type="text" name="command" placeholder="试试 help 或 doctor…" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button class="terminal-submit" type="submit" aria-label="运行模拟命令">运行</button>
+              </form>
             </div>
-            <span class="float-pill float-pill--terminal">国内镜像 · 三重回退</span>
+            <div class="terminal-quick" role="group" aria-label="快捷模拟命令">
+              <button class="terminal-chip" type="button" data-terminal-command="doctor">doctor</button>
+              <button class="terminal-chip" type="button" data-terminal-command="help">help</button>
+              <button class="terminal-chip terminal-chip--hot" type="button" data-terminal-command="install all">install all</button>
+            </div>
           </div>
           <div class="project-card__body">
             <div class="project-card__meta">
               <span class="project-index">02</span>
               <span class="project-status">开发工具</span>
             </div>
-            <h3>install-ai-cli</h3>
+            <h3 id="project-cli-title">install-ai-cli</h3>
             <p class="project-tagline">国内网络下，<span>装 AI CLI 不再撞墙。</span></p>
             <p class="project-desc">一个零依赖的 Bash 安装器，覆盖 Codex CLI、Claude Code、opencode、DeepSeek Harness 与 OpenClaw。预检、三级镜像回退、幂等安装，还能 <code>--dry-run</code> 先看再做。</p>
             <ul class="tag-list" aria-label="技术栈">
@@ -272,19 +286,18 @@
             </ul>
             <div class="project-card__footer">
               <span class="project-lang"><i></i> Shell · 开发工具</span>
-              <span class="project-repo">/install-ai-cli <span class="card-arrow">↗</span></span>
+              <a class="project-repo" href="https://github.com/1494350447/install-ai-cli" target="_blank" rel="noopener" aria-label="在 GitHub 查看 install-ai-cli 仓库">/install-ai-cli <span class="card-arrow">↗</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
         <!-- 03 · next-ai-draw-io-scoped -->
-        <a class="project-card project-card--flow reveal" style="--accent:#ff9b71;--accent2:#b49cff;--delay:0ms"
+        <article class="project-card project-card--flow reveal" style="--accent:#ff9b71;--accent2:#b49cff;--delay:0ms"
            data-categories="ai" data-title="Next AI Draw.io" data-subtitle="让流程图听懂人话"
            data-tech="TypeScript Next.js Draw.io DeepSeek Docker Compose 局部编辑 流程图"
-           href="https://github.com/1494350447/next-ai-draw-io-scoped" target="_blank" rel="noopener"
-           aria-label="Next AI Draw.io，AI 局部修改绘图，在 GitHub 查看仓库">
-          <div class="project-card__visual visual-flow" aria-hidden="true">
-            <svg class="flow-canvas" viewBox="0 0 420 190" role="presentation">
+           aria-labelledby="project-flow-title">
+          <div class="project-card__visual visual-flow" data-flow-demo>
+            <svg class="flow-canvas" viewBox="0 0 420 190" role="group" aria-label="可交互流程图：点击选中节点，拖动移动，使用下方色块改色">
               <defs>
                 <linearGradient id="flow-select" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#ff9b71"/><stop offset="1" stop-color="#b49cff"/>
@@ -293,34 +306,41 @@
                   <feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
                 </filter>
               </defs>
-              <path class="flow-wire" d="M64 78h62c20 0 20 30 40 30h30"/>
-              <path class="flow-wire flow-wire--active" d="M236 108h42c20 0 20-36 40-36h28"/>
-              <path class="flow-wire" d="M236 108v25c0 16-10 22-26 22h-54"/>
-              <g class="flow-node">
+              <path class="flow-wire flow-wire--active" data-flow-wire="input-core" d="M65 78 C112 78 132 103 194 103"/>
+              <path class="flow-wire flow-wire--active" data-flow-wire="core-output" d="M194 103 C244 103 280 63 356 63"/>
+              <path class="flow-wire" data-flow-wire="core-helper" d="M194 103 C194 128 184 160 172 160"/>
+              <g class="flow-node" data-flow-node="input" data-label="输入节点" style="--node-color:#ffb187" tabindex="0" role="button" aria-pressed="false" aria-label="输入节点，点击选中，拖动移动">
                 <rect x="18" y="52" width="94" height="52" rx="14"/>
                 <circle cx="38" cy="78" r="5"/><rect x="51" y="72" width="42" height="5" rx="2.5"/><rect x="51" y="83" width="27" height="4" rx="2"/>
               </g>
-              <g class="flow-node flow-node--selected">
-                <rect class="flow-select-ring" x="160" y="82" width="80" height="54" rx="15"/>
+              <g class="flow-node is-selected" data-flow-node="core" data-label="核心节点" style="--node-color:#ffb187" tabindex="0" role="button" aria-pressed="true" aria-label="核心节点，已选中，可拖动移动">
                 <rect x="154" y="76" width="80" height="54" rx="15"/>
                 <circle cx="174" cy="103" r="5"/><rect x="187" y="97" width="34" height="5" rx="2.5"/><rect x="187" y="108" width="22" height="4" rx="2"/>
-                <circle class="flow-handle" cx="150" cy="72" r="3.5"/><circle class="flow-handle" cx="238" cy="72" r="3.5"/>
-                <circle class="flow-handle" cx="150" cy="134" r="3.5"/><circle class="flow-handle" cx="238" cy="134" r="3.5"/>
               </g>
-              <g class="flow-node">
+              <g class="flow-node" data-flow-node="output" data-label="输出节点" style="--node-color:#ffb187" tabindex="0" role="button" aria-pressed="false" aria-label="输出节点，点击选中，拖动移动">
                 <rect x="312" y="38" width="88" height="50" rx="14"/>
                 <circle cx="331" cy="63" r="5"/><rect x="344" y="58" width="38" height="5" rx="2.5"/><rect x="344" y="68" width="24" height="4" rx="2"/>
               </g>
-              <g class="flow-node flow-node--muted">
+              <g class="flow-node flow-node--helper" data-flow-node="helper" data-label="辅助节点" style="--node-color:#ffb187" tabindex="0" role="button" aria-pressed="false" aria-label="辅助节点，点击选中，拖动移动">
                 <rect x="136" y="143" width="72" height="34" rx="12"/>
-                <rect x="154" y="158" width="36" height="4" rx="2"/>
+                <circle cx="152" cy="160" r="4"/><rect x="163" y="158" width="29" height="4" rx="2"/>
+              </g>
+              <g class="flow-selection" data-flow-selection aria-hidden="true">
+                <rect class="flow-select-ring" x="149" y="71" width="90" height="64" rx="18"/>
+                <circle class="flow-handle" cx="149" cy="71" r="3.5"/><circle class="flow-handle" cx="239" cy="71" r="3.5"/>
+                <circle class="flow-handle" cx="149" cy="135" r="3.5"/><circle class="flow-handle" cx="239" cy="135" r="3.5"/>
               </g>
               <circle class="flow-spark" cx="303" cy="139" r="4"/>
             </svg>
-            <div class="flow-prompt">
-              <span class="flow-prompt__spark">✦</span>
-              <span>把这几个节点改成青色</span>
-              <span class="flow-prompt__enter">↵</span>
+            <div class="flow-toolbar" role="group" aria-label="流程图局部修改工具">
+              <span class="flow-toolbar__hint" data-flow-hint>已选中「核心节点」</span>
+              <div class="flow-swatches" role="group" aria-label="节点颜色">
+                <button class="flow-swatch is-active" type="button" data-flow-color="#ffb187" style="--swatch:#ffb187" aria-label="改为暖橙色" aria-pressed="true"></button>
+                <button class="flow-swatch" type="button" data-flow-color="#b49cff" style="--swatch:#b49cff" aria-label="改为薰衣草紫" aria-pressed="false"></button>
+                <button class="flow-swatch" type="button" data-flow-color="#62e8d4" style="--swatch:#62e8d4" aria-label="改为青色" aria-pressed="false"></button>
+                <button class="flow-swatch" type="button" data-flow-color="#ff7bc5" style="--swatch:#ff7bc5" aria-label="改为玫红色" aria-pressed="false"></button>
+              </div>
+              <button class="flow-reset" type="button" data-flow-reset aria-label="复原流程图布局与颜色" title="复原">↺</button>
             </div>
           </div>
           <div class="project-card__body">
@@ -328,18 +348,18 @@
               <span class="project-index">03</span>
               <span class="project-status">AI × 设计</span>
             </div>
-            <h3>Next AI Draw.io <small>局部修改版</small></h3>
+            <h3 id="project-flow-title">Next AI Draw.io <small>局部修改版</small></h3>
             <p class="project-tagline">让流程图<span>听懂人话。</span></p>
-            <p class="project-desc">在 draw.io 画布中选中元素，用一句话完成局部修改。对齐、配色、尺寸优先走确定性规则，未命中时交给 DeepSeek，再把操作写回画布。</p>
+            <p class="project-desc">在 draw.io 画布中选中元素，用一句话完成局部修改。对齐、配色、尺寸优先走确定性规则，未命中时交给 DeepSeek，再把操作写回画布。试着拖动节点、点击色块。</p>
             <ul class="tag-list" aria-label="技术栈">
               <li>Next.js</li><li>Draw.io</li><li>DeepSeek</li><li>Docker</li>
             </ul>
             <div class="project-card__footer">
               <span class="project-lang"><i></i> TypeScript · AI</span>
-              <span class="project-repo">/next-ai-draw-io-scoped <span class="card-arrow">↗</span></span>
+              <a class="project-repo" href="https://github.com/1494350447/next-ai-draw-io-scoped" target="_blank" rel="noopener" aria-label="在 GitHub 查看 Next AI Draw.io 仓库">/next-ai-draw-io-scoped <span class="card-arrow">↗</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
         <!-- 04 · syl-oneclick-deploy -->
         <a class="project-card project-card--deploy reveal" style="--accent:#ffd166;--accent2:#ff8a5b;--delay:80ms"
@@ -419,34 +439,36 @@
         </a>
 
         <!-- 06 · nacos-demo -->
-        <a class="project-card project-card--nacos reveal" style="--accent:#6ce5a0;--accent2:#55c7ff;--delay:0ms"
+        <article class="project-card project-card--nacos reveal" style="--accent:#6ce5a0;--accent2:#55c7ff;--delay:0ms"
            data-categories="cloud" data-title="Nacos Demo" data-subtitle="让微服务彼此找到对方"
            data-tech="Shell Java Spring Cloud Alibaba Nacos 配置中心 服务发现 负载均衡 微服务"
-           href="https://github.com/1494350447/nacos-demo" target="_blank" rel="noopener"
-           aria-label="Nacos Demo，Spring Cloud 微服务验证工程，在 GitHub 查看仓库">
-          <div class="project-card__visual visual-nacos" aria-hidden="true">
-            <svg viewBox="0 0 500 185" role="presentation">
+           aria-labelledby="project-nacos-title">
+          <div class="project-card__visual visual-nacos" data-nacos-demo>
+            <svg viewBox="0 0 500 185" role="group" aria-label="微服务调用拓扑：点击消费者节点发起请求，观察轮询负载均衡">
               <defs>
                 <radialGradient id="nacos-hub-bg"><stop offset="0" stop-color="#1f6b59"/><stop offset="1" stop-color="#0e2230"/></radialGradient>
                 <filter id="nacos-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
               </defs>
-              <path class="svc-wire" d="M250 92 95 52M250 92l155-40M250 92l-92 52M250 92l96 50"/>
-              <path class="svc-wire svc-wire--live" d="M250 92 95 52M250 92l96 50"/>
+              <path class="svc-wire svc-wire--live" data-nacos-wire="consumer" d="M94 52 L250 92"/>
+              <path class="svc-wire" data-nacos-wire="p1" d="M250 92 L406 50"/>
+              <path class="svc-wire" data-nacos-wire="p2" d="M250 92 L406 142"/>
+              <path class="svc-wire svc-wire--soft" d="M250 92 L104 142"/>
+              <g class="nacos-particles" data-nacos-particles aria-hidden="true"></g>
               <circle cx="250" cy="92" r="51" fill="#5ee6a0" opacity=".14" filter="url(#nacos-glow)"/>
               <g class="svc-hub">
                 <circle cx="250" cy="92" r="42"/>
                 <text x="250" y="88" text-anchor="middle">NACOS</text>
                 <text x="250" y="106" text-anchor="middle" class="svc-small">:8848</text>
               </g>
-              <g class="svc-box">
+              <g class="svc-box svc-box--consumer" data-nacos-consumer tabindex="0" role="button" aria-label="消费者节点，点击或按回车发起一次请求">
                 <rect x="26" y="26" width="136" height="52" rx="13"/>
                 <circle cx="48" cy="52" r="5"/><text x="64" y="48">consumer</text><text x="64" y="64" class="svc-small">demo :8080</text>
               </g>
-              <g class="svc-box">
+              <g class="svc-box svc-box--provider" data-nacos-provider="0">
                 <rect x="338" y="24" width="136" height="52" rx="13"/>
                 <circle cx="360" cy="50" r="5"/><text x="376" y="46">provider</text><text x="376" y="62" class="svc-small">:8082</text>
               </g>
-              <g class="svc-box">
+              <g class="svc-box svc-box--provider" data-nacos-provider="1">
                 <rect x="338" y="116" width="136" height="52" rx="13"/>
                 <circle cx="360" cy="142" r="5"/><text x="376" y="138">provider</text><text x="376" y="154" class="svc-small">:8083</text>
               </g>
@@ -454,65 +476,74 @@
                 <rect x="42" y="116" width="124" height="52" rx="13"/>
                 <circle cx="64" cy="142" r="5"/><text x="80" y="138">负载均衡</text><text x="80" y="154" class="svc-small">轮询策略</text>
               </g>
-              <circle class="svc-pulse svc-pulse--1" r="4"/>
-              <circle class="svc-pulse svc-pulse--2" r="4"/>
             </svg>
+            <div class="nacos-hud" data-nacos-hud aria-live="polite">
+              <span class="nacos-hud__prompt"><i></i><span data-nacos-status>点击消费者节点发起请求</span></span>
+              <span class="nacos-hud__counter" data-nacos-count>轮询 0 次</span>
+            </div>
           </div>
           <div class="project-card__body">
             <div class="project-card__meta">
               <span class="project-index">06</span>
               <span class="project-status">云原生</span>
             </div>
-            <h3>Nacos Demo</h3>
+            <h3 id="project-nacos-title">Nacos Demo</h3>
             <p class="project-tagline">让微服务<span>彼此找到对方。</span></p>
-            <p class="project-desc">Spring Cloud Alibaba + Nacos 的功能验证工程：配置中心、动态刷新、服务注册与发现、服务间调用，以及客户端负载均衡，一条脚本拉起整套环境。</p>
+            <p class="project-desc">Spring Cloud Alibaba + Nacos 的功能验证工程：配置中心、动态刷新、服务注册与发现、服务间调用，以及客户端负载均衡，一条脚本拉起整套环境。点击消费者节点，观察请求如何被轮流分发。</p>
             <ul class="tag-list" aria-label="技术栈">
               <li>Spring Cloud</li><li>Nacos</li><li>Java</li><li>负载均衡</li>
             </ul>
             <div class="project-card__footer">
               <span class="project-lang"><i></i> Shell · 微服务</span>
-              <span class="project-repo">/nacos-demo <span class="card-arrow">↗</span></span>
+              <a class="project-repo" href="https://github.com/1494350447/nacos-demo" target="_blank" rel="noopener" aria-label="在 GitHub 查看 Nacos Demo 仓库">/nacos-demo <span class="card-arrow">↗</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
         <!-- 07 · SCFusion_Project -->
-        <a class="project-card project-card--scfusion reveal" style="--accent:#ff72c8;--accent2:#ffb35c;--delay:80ms"
+        <article class="project-card project-card--scfusion reveal" style="--accent:#ff72c8;--accent2:#ffb35c;--delay:80ms"
            data-categories="research" data-title="SCFusion Project" data-subtitle="红外 × 可见光的目标检测实验"
            data-tech="Python 计算机视觉 多模态融合 红外 可见光 目标检测 SCFusion 论文 Computer Vision"
-           href="https://github.com/1494350447/SCFusion_Project" target="_blank" rel="noopener"
-           aria-label="SCFusion Project，红外可见光目标检测研究代码，在 GitHub 查看仓库">
-          <div class="project-card__visual visual-scfusion" aria-hidden="true">
-            <div class="sc-sensor sc-sensor--rgb">
-              <span>RGB</span>
-              <div class="sc-scene sc-scene--rgb"><i></i><i></i><i></i></div>
-              <b></b>
+           aria-labelledby="project-scfusion-title">
+          <div class="project-card__visual visual-scfusion" data-fusion-demo style="--ir:0.5">
+            <div class="sc-stage" data-fusion-stage>
+              <div class="sc-layer sc-layer--rgb"></div>
+              <div class="sc-layer sc-layer--ir"></div>
+              <div class="sc-grid" aria-hidden="true"></div>
+              <span class="sc-badge sc-badge--rgb">RGB</span>
+              <span class="sc-badge sc-badge--ir">IR</span>
+              <div class="sc-box sc-box--building" data-sc-box="building"><span>建筑 <b data-sc-conf>0.71</b></span></div>
+              <div class="sc-box sc-box--lamp" data-sc-box="lamp"><span>灯源 <b data-sc-conf>0.90</b></span></div>
+              <div class="sc-box sc-box--person" data-sc-box="person"><span>行人 <b data-sc-conf>0.94</b></span></div>
+              <div class="sc-scanline" aria-hidden="true"></div>
             </div>
-            <div class="sc-sensor sc-sensor--ir">
-              <span>IR</span>
-              <div class="sc-scene sc-scene--ir"><i></i><i></i><i></i></div>
-              <b></b>
+            <div class="sc-controls">
+              <label for="sc-fusion-range">融合比例</label>
+              <input id="sc-fusion-range" data-fusion-range type="range" min="0" max="100" value="50" step="1" aria-valuetext="融合比例 50%">
+              <output for="sc-fusion-range" data-fusion-value>50%</output>
             </div>
-            <div class="sc-fusion-mark">✦</div>
-            <div class="sc-scanline"></div>
+            <div class="sc-readout" aria-live="polite">
+              <span data-fusion-mode>双模态融合</span>
+              <span data-fusion-summary>3 个目标 · 互补增强</span>
+            </div>
           </div>
           <div class="project-card__body">
             <div class="project-card__meta">
               <span class="project-index">07</span>
               <span class="project-status">研究笔记</span>
             </div>
-            <h3>SCFusion <small>Project</small></h3>
+            <h3 id="project-scfusion-title">SCFusion <small>Project</small></h3>
             <p class="project-tagline">两个模态，<span>一双更清楚的眼睛。</span></p>
-            <p class="project-desc">SCFusion 论文的轻量模型骨架与训练 / 测试脚本，探索空间-通道跨频引导融合如何让红外与可见光互相补全。</p>
+            <p class="project-desc">SCFusion 论文的轻量模型骨架与训练 / 测试脚本，探索空间-通道跨频引导融合如何让红外与可见光互相补全。拖动融合滑杆，观察检测框与置信度的变化。</p>
             <ul class="tag-list" aria-label="技术栈">
               <li>Python</li><li>计算机视觉</li><li>多模态融合</li>
             </ul>
             <div class="project-card__footer">
               <span class="project-lang"><i></i> Python · 科研代码</span>
-              <span class="project-repo">/SCFusion_Project <span class="card-arrow">↗</span></span>
+              <a class="project-repo" href="https://github.com/1494350447/SCFusion_Project" target="_blank" rel="noopener" aria-label="在 GitHub 查看 SCFusion Project 仓库">/SCFusion_Project <span class="card-arrow">↗</span></a>
             </div>
           </div>
-        </a>
+        </article>
 
         <!-- 08 · Clawdboard -->
         <a class="project-card project-card--claw reveal" style="--accent:#69c7ff;--accent2:#9f8cff;--delay:160ms"
@@ -706,6 +737,7 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=1.1.0" defer></script>
+  <script src="assets/app.js?v=1.2.2" defer></script>
+  <script src="assets/exhibits.js?v=1.2.2" defer></script>
 </body>
 </html>

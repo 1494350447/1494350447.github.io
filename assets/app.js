@@ -397,7 +397,7 @@
       kind: categoryLabels[(card.dataset.categories || "ai").split(/\s+/)[0]] || "项目",
       accent: (card.style.getPropertyValue("--accent") || "#77a7ff").trim(),
       type: "external",
-      href: card.href,
+      href: card.href || card.querySelector(".project-repo")?.href || "",
       keywords: [
         card.dataset.title,
         card.dataset.subtitle,

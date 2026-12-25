@@ -16,6 +16,7 @@ const requiredFiles = [
   "index.html",
   "assets/styles.css",
   "assets/app.js",
+  "assets/exhibits.js",
   "assets/favicon.svg",
   "README.md"
 ];
@@ -31,6 +32,7 @@ for (const file of requiredFiles) {
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "assets/styles.css"), "utf8");
 const js = fs.readFileSync(path.join(root, "assets/app.js"), "utf8");
+const exhibitJs = fs.readFileSync(path.join(root, "assets/exhibits.js"), "utf8");
 
 const cardCount = (html.match(/class="project-card /g) || []).length;
 assert(cardCount === 8, "项目卡片数量为 8", `项目卡片数量应为 8，实际为 ${cardCount}`);
@@ -54,12 +56,22 @@ const closeBraces = (css.match(/\}/g) || []).length;
 assert(openBraces === closeBraces, "样式表花括号配对正常", `样式表花括号不匹配：${openBraces} / ${closeBraces}`);
 
 assert(js.includes("openPalette"), "快速导航脚本已包含", "快速导航脚本缺少关键实现");
+assert(
+  ["setupDesktophelper", "setupTerminal", "setupFlow", "setupFusion", "setupNacos"].every((name) => exhibitJs.includes(name)),
+  "五个微型展品脚本均已包含",
+  "微型展品脚本缺少关键实现"
+);
 assert(!/TODO|FIXME/.test(html + css + js), "页面无待办占位标记", "页面中仍有待办占位标记");
 
 const syntaxResult = spawnSync(process.execPath, ["--check", path.join(root, "assets/app.js")], {
   stdio: "inherit"
 });
 assert(syntaxResult.status === 0, "JavaScript 语法检查通过", "JavaScript 语法检查失败");
+
+const exhibitSyntaxResult = spawnSync(process.execPath, ["--check", path.join(root, "assets/exhibits.js")], {
+  stdio: "inherit"
+});
+assert(exhibitSyntaxResult.status === 0, "微型展品脚本语法检查通过", "微型展品脚本语法检查失败");
 
 if (errors.length) {
   console.error("\n校验失败：");

@@ -1,6 +1,6 @@
 {
   "name": "lina-project-atlas",
-  "version": "1.1.0",
+  "version": "1.2.2",
   "private": true,
   "description": "Lina 的个人项目导航与作品集首页，由 GitHub Actions 自动校验、构建并部署到 GitHub Pages。",
   "type": "module",
