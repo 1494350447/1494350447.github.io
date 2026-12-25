@@ -577,8 +577,8 @@ kbd {
   font-family: var(--font-sans);
   font-size: clamp(3.25rem, 7.2vw, 7.2rem);
   font-weight: 850;
-  letter-spacing: -0.066em;
-  line-height: 0.87;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 

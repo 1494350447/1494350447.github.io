@@ -353,9 +353,9 @@
     const sectionCommands = [
       {
         title: "项目矩阵",
-        subtitle: "精选项目 · PROJECT MATRIX",
+        subtitle: "精选作品 · 项目矩阵",
         hint: "01",
-        kind: "SECTION",
+        kind: "章节",
         accent: "#77a7ff",
         type: "section",
         target: "#projects",
@@ -363,9 +363,9 @@
       },
       {
         title: "研究轨道",
-        subtitle: "多模态视觉与算法练习 · RESEARCH ORBIT",
+        subtitle: "多模态视觉与算法练习 · 研究轨道",
         hint: "02",
-        kind: "SECTION",
+        kind: "章节",
         accent: "#ff72c8",
         type: "section",
         target: "#lab",
@@ -373,9 +373,9 @@
       },
       {
         title: "构建方式",
-        subtitle: "关于 Lina · OPERATING SYSTEM",
+        subtitle: "关于 Lina · 工作方法",
         hint: "03",
-        kind: "SECTION",
+        kind: "章节",
         accent: "#5ef2c2",
         type: "section",
         target: "#signal",
@@ -383,11 +383,18 @@
       }
     ];
 
+    const categoryLabels = {
+      ai: "AI 与智能体",
+      dev: "开发工具",
+      cloud: "云端系统",
+      research: "研究探索"
+    };
+
     const projectCommands = projectCards.map((card, index) => ({
-      title: card.dataset.title || `Project ${index + 1}`,
+      title: card.dataset.title || `项目 ${index + 1}`,
       subtitle: `${card.dataset.subtitle || ""} · ${(card.dataset.tech || "").split(/\s+/).slice(0, 3).join(" / ")}`,
       hint: String(index + 1).padStart(2, "0"),
-      kind: (card.dataset.categories || "project").split(/\s+/)[0].toUpperCase(),
+      kind: categoryLabels[(card.dataset.categories || "ai").split(/\s+/)[0]] || "项目",
       accent: (card.style.getPropertyValue("--accent") || "#77a7ff").trim(),
       type: "external",
       href: card.href,
@@ -410,7 +417,7 @@
         title: "GitHub 主页",
         subtitle: "@1494350447 · 代码、仓库与更多实验",
         hint: "GH",
-        kind: "EXTERNAL",
+        kind: "外部链接",
         accent: "#cbd8ff",
         type: "external",
         href: "https://github.com/1494350447",
