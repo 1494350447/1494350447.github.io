@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05060d">
+  <meta name="description" content="Lina 的个人项目导航：AI 工具、开发基础设施、云端系统与多模态视觉实验。">
+  <meta property="og:title" content="Lina · Project Atlas">
+  <meta property="og:description" content="Code with gravity. 一个关于 AI 工具、开发者基础设施与视觉实验的项目宇宙。">
+  <meta property="og:type" content="website">
+  <title>Lina · Project Atlas</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#projects">跳到项目</a>
+
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Lina Project Atlas 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5c.55 5.35 4.15 8.95 9.5 9.5-5.35.55-8.95 4.15-9.5 9.5C11.45 16.15 7.85 12.55 2.5 12 7.85 11.45 11.45 7.85 12 2.5Z"/></svg>
+        </span>
+        <span class="brand-text">LINA<em>.ATLAS</em></span>
+      </a>
+
+      <nav class="main-nav" aria-label="主要导航">
+        <a href="#projects" class="is-active" data-nav="projects">项目</a>
+        <a href="#lab" data-nav="lab">研究</a>
+        <a href="#signal" data-nav="signal">关于</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="command-trigger" id="command-trigger" type="button" aria-label="打开快速导航" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span>快速导航</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a class="github-link" href="https://github.com/1494350447" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 3.5-3.5 4-7.5 4H6"/></svg>
+          <span>GitHub</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ───────────────────────── HERO ───────────────────────── -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <canvas id="starfield" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">
+            <span class="pulse-dot"></span>
+            LINA'S DIGITAL GARDEN
+            <span class="eyebrow__slash">/</span>
+            VOL. 2026
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-title__line">CODE WITH</span>
+            <span class="hero-title__line hero-title__gradient">GRAVITY.</span>
+          </h1>
+          <p class="hero-lead reveal">
+            把复杂问题做成<strong>能运行的作品</strong>。<br>
+            这里是 Lina 的项目驾驶舱——AI 工具、开发者基础设施、云端系统，以及一些关于视觉的研究。
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn--primary" href="#projects">
+              <span>进入项目矩阵</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6"/></svg>
+            </a>
+            <button class="btn btn--glass" id="hero-palette-trigger" type="button">
+              <span class="btn__shortcut">⌘</span>
+              <span>快速导航</span>
+              <kbd>K</kbd>
+            </button>
+          </div>
+          <ul class="hero-stats reveal" aria-label="GitHub 数据概览">
+            <li><strong>18</strong><span>REPOSITORIES</span></li>
+            <li><strong>11</strong><span>ORIGINAL BUILDS</span></li>
+            <li><strong>04</strong><span>DIMENSIONS</span></li>
+          </ul>
+          <p class="hero-note reveal">
+            <span class="hero-note__line"></span>
+            LATEST SHIP&nbsp; <b>install-ai-cli</b>&nbsp; · &nbsp;DEC 2026
+          </p>
+        </div>
+
+        <div class="orb-stage reveal" aria-hidden="true">
+          <div class="orb-stage__hud orb-stage__hud--top">
+            <span>ATLAS // NODE 01</span>
+            <span class="hud-online"><i></i> SYSTEM ONLINE</span>
+          </div>
+
+          <div class="orb-system">
+            <div class="orb-aura"></div>
+            <div class="orb-ring orb-ring--1"><i></i></div>
+            <div class="orb-ring orb-ring--2"><i></i></div>
+            <div class="orb-ring orb-ring--3"><i></i></div>
+            <div class="orb-tick orb-tick--1"></div>
+            <div class="orb-tick orb-tick--2"></div>
+            <div class="orb-core">
+              <span class="orb-core__shine"></span>
+              <span class="orb-core__letter">L</span>
+              <span class="orb-core__orbit"></span>
+            </div>
+
+            <span class="tech-chip tech-chip--1"><i>TS</i>TypeScript</span>
+            <span class="tech-chip tech-chip--2"><i>E</i>Electron</span>
+            <span class="tech-chip tech-chip--3"><i>Py</i>Python</span>
+            <span class="tech-chip tech-chip--4"><i>Dk</i>Docker</span>
+            <span class="tech-chip tech-chip--5"><i>AI</i>DeepSeek</span>
+            <span class="tech-chip tech-chip--6"><i>N</i>Nacos</span>
+          </div>
+
+          <div class="orb-stage__hud orb-stage__hud--bottom">
+            <div class="signal-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span>11 BUILDS IN ORBIT</span>
+            <span>2026.12</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── TICKER ───────────────────────── -->
+    <div class="ticker" aria-label="技术关键词">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>LOCAL-FIRST AI</span><i>✦</i>
+          <span>AGENT SKILLS</span><i>✦</i>
+          <span>ELECTRON</span><i>✦</i>
+          <span>MULTIMODAL VISION</span><i>✦</i>
+          <span>ONE-CLICK DEPLOY</span><i>✦</i>
+          <span>SPRING CLOUD</span><i>✦</i>
+          <span>DEEPSEEK</span><i>✦</i>
+          <span>SHIP IT FOR REAL</span><i>✦</i>
+        </div>
+        <div class="ticker__group" aria-hidden="true">
+          <span>LOCAL-FIRST AI</span><i>✦</i>
+          <span>AGENT SKILLS</span><i>✦</i>
+          <span>ELECTRON</span><i>✦</i>
+          <span>MULTIMODAL VISION</span><i>✦</i>
+          <span>ONE-CLICK DEPLOY</span><i>✦</i>
+          <span>SPRING CLOUD</span><i>✦</i>
+          <span>DEEPSEEK</span><i>✦</i>
+          <span>SHIP IT FOR REAL</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────────────────────── PROJECTS ───────────────────────── -->
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading reveal">
+        <div class="section-heading__copy">
+          <p class="section-kicker"><span>01</span> SELECTED BUILDS</p>
+          <h2 id="projects-title">项目<span class="gradient-text">矩阵</span><small>/ PROJECT MATRIX</small></h2>
+          <p class="section-lead">从能落地的产品到论文里的模型。每个卡片，都是一个正在被解决的问题。</p>
+        </div>
+        <div class="filter-wrap">
+          <div class="filter-bar" role="group" aria-label="按方向筛选项目">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>08</span></button>
+            <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; Agent <span>03</span></button>
+            <button class="filter" type="button" data-filter="dev" aria-pressed="false">Dev Tools <span>03</span></button>
+            <button class="filter" type="button" data-filter="cloud" aria-pressed="false">Cloud <span>02</span></button>
+            <button class="filter" type="button" data-filter="research" aria-pressed="false">Research <span>01</span></button>
+          </div>
+          <p class="filter-status" aria-live="polite"><span id="visible-count">08</span> / 08 个项目</p>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <!-- 01 · Desktophelper -->
+        <a class="project-card project-card--hero reveal" style="--accent:#77a7ff;--accent2:#3af2cf;--delay:0ms"
+           data-categories="ai" data-title="Desktophelper" data-subtitle="桌面 AI 副驾 · 本地优先"
+           data-tech="TypeScript Electron BM25 Local-first 转写 截图解题 知识库"
+           href="https://github.com/1494350447/desktophelper" target="_blank" rel="noopener"
+           aria-label="Desktophelper，桌面 AI 副驾，在 GitHub 查看仓库">
+          <div class="project-card__visual visual-desktophelper" aria-hidden="true">
+            <div class="visual-desktophelper__beam"></div>
+            <div class="dh-panel dh-panel--transcript">
+              <div class="mini-bar">
+                <span class="rec-dot"></span>
+                <span>LIVE TRANSCRIPT</span>
+                <span class="mini-bar__time">00:42</span>
+              </div>
+              <div class="dh-waveform">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <p class="dh-quote">“如果让你设计一个本地优先的 AI 助手……”</p>
+              <div class="dh-listening"><span></span> 正在聆听 · 实时转写</div>
+            </div>
+            <div class="dh-panel dh-panel--answer">
+              <div class="mini-bar">
+                <span class="mini-spark">✦</span>
+                <span>AI COPILOT</span>
+                <span class="mini-pill">LOCAL</span>
+              </div>
+              <div class="dh-answer">
+                <span style="width:92%"></span>
+                <span style="width:76%"></span>
+                <span style="width:86%"></span>
+                <span style="width:58%"></span>
+              </div>
+              <div class="dh-skills">
+                <span>实时转写</span><span>截图解题</span><span>BM25 知识库</span>
+              </div>
+            </div>
+            <span class="float-pill float-pill--secure"><i></i> NO CLOUD · NO SUBSCRIPTION</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span class="project-index">01</span>
+              <span class="project-status project-status--featured">FLAGSHIP BUILD</span>
+            </div>
+            <h3>Desktophelper</h3>
+            <p class="project-tagline">你的桌面 AI 副驾，<span>本地优先。</span></p>
+            <p class="project-desc">Electron + TypeScript 打造的实时面试辅助浮层：语音转写、自动回答、截图解题与本地 BM25 知识库。Clean-room 重写，无账号、无订阅、数据留在本机。</p>
+            <ul class="tag-list" aria-label="技术栈">
+              <li>Electron</li><li>TypeScript</li><li>BM25</li><li>Local-first</li>
+            </ul>
+            <div class="project-card__footer">
+              <span class="project-lang"><i></i> TypeScript · Desktop</span>
+              <span class="project-repo">/desktophelper <span class="card-arrow">↗</span></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 02 · install-ai-cli -->
+        <a class="project-card project-card--terminal reveal" style="--accent:#9bfb6b;--accent2:#28e0c0;--delay:80ms"
+           data-categories="dev" data-title="install-ai-cli" data-subtitle="国内网络下的一键 AI CLI 安装器"
+           data-tech="Bash Shell npm mirror Node nvm dry-run Idempotent 安装器 CLI"
+           href="https://github.com/1494350447/install-ai-cli" target="_blank" rel="noopener"
+           aria-label="install-ai-cli，AI CLI 一键安装器，在 GitHub 查看仓库">
+          <div class="project-card__visual visual-terminal" aria-hidden="true">
+            <div class="terminal-window">
+              <div class="terminal-window__bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span>bash — install-ai-cli</span>
+                <span class="terminal-window__badge">zsh</span>
+              </div>
+              <div class="terminal-window__body">
+                <div><span class="t-prompt">$</span> bash install-ai-cli.sh doctor</div>
+                <div class="t-muted">── preflight ─────────────</div>
+                <div><span class="t-ok">✓</span> Node <span class="t-value">24.21.0</span> <span class="t-muted">ready</span></div>
+                <div><span class="t-ok">✓</span> codex <span class="t-muted">resolved</span></div>
+                <div><span class="t-ok">✓</span> claude <span class="t-muted">resolved</span></div>
+                <div><span class="t-prompt">$</span> bash install-ai-cli.sh all<span class="t-cursor"></span></div>
+                <div class="t-success">✦ 3 tools installed. 0 global npm configs touched.</div>
+              </div>
+            </div>
+            <span class="float-pill float-pill--terminal">CN MIRROR · 3× FALLBACK</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span class="project-index">02</span>
+              <span class="project-status">DEV TOOLING</span>
+            </div>
+            <h3>install-ai-cli</h3>
+            <p class="project-tagline">国内网络下，<span>装 AI CLI 不再撞墙。</span></p>
+            <p class="project-desc">一个零依赖的 Bash 安装器，覆盖 Codex CLI、Claude Code、opencode、DeepSeek Harness 与 OpenClaw。预检、三级镜像回退、幂等安装，还能 <code>--dry-run</code> 先看再做。</p>
+            <ul class="tag-list" aria-label="技术栈">
+              <li>Bash</li><li>nvm / npm mirror</li><li>Idempotent</li><li>CLI</li>
+            </ul>
+            <div class="project-card__footer">
+              <span class="project-lang"><i></i> Shell · DevTools</span>
+              <span class="project-repo">/install-ai-cli <span class="card-arrow">↗</span></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 03 · next-ai-draw-io-scoped -->
+        <a class="project-card project-card--flow reveal" style="--accent:#ff9b71;--accent2:#b49cff;--delay:0ms"
+           data-categories="ai" data-title="Next AI Draw.io" data-subtitle="让流程图听懂人话"
+           data-tech="TypeScript Next.js Draw.io DeepSeek Docker Compose 局部编辑 流程图"
+           href="https://github.com/1494350447/next-ai-draw-io-scoped" target="_blank" rel="noopener"
+           aria-label="Next AI Draw.io，AI 局部修改绘图，在 GitHub 查看仓库">
+          <div class="project-card__visual visual-flow" aria-hidden="true">
+            <svg class="flow-canvas" viewBox="0 0 420 190" role="presentation">
+              <defs>
+                <linearGradient id="flow-select" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff9b71"/><stop offset="1" stop-color="#b49cff"/>
+                </linearGradient>
+                <filter id="flow-glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <path class="flow-wire" d="M64 78h62c20 0 20 30 40 30h30"/>
+              <path class="flow-wire flow-wire--active" d="M236 108h42c20 0 20-36 40-36h28"/>
+              <path class="flow-wire" d="M236 108v25c0 16-10 22-26 22h-54"/>
+              <g class="flow-node">
+                <rect x="18" y="52" width="94" height="52" rx="14"/>
+                <circle cx="38" cy="78" r="5"/><rect x="51" y="72" width="42" height="5" rx="2.5"/><rect x="51" y="83" width="27" height="4" rx="2"/>
+              </g>
+              <g class="flow-node flow-node--selected">
+                <rect class="flow-select-ring" x="160" y="82" width="80" height="54" rx="15"/>
+                <rect x="154" y="76" width="80" height="54" rx="15"/>
+                <circle cx="174" cy="103" r="5"/><rect x="187" y="97" width="34" height="5" rx="2.5"/><rect x="187" y="108" width="22" height="4" rx="2"/>
+                <circle class="flow-handle" cx="150" cy="72" r="3.5"/><circle class="flow-handle" cx="238" cy="72" r="3.5"/>
+                <circle class="flow-handle" cx="150" cy="134" r="3.5"/><circle class="flow-handle" cx="238" cy="134" r="3.5"/>
+              </g>
+              <g class="flow-node">
+                <rect x="312" y="38" width="88" height="50" rx="14"/>
+                <circle cx="331" cy="63" r="5"/><rect x="344" y="58" width="38" height="5" rx="2.5"/><rect x="344" y="68" width="24" height="4" rx="2"/>
+              </g>
+              <g class="flow-node flow-node--muted">
+                <rect x="136" y="143" width="72" height="34" rx="12"/>
+                <rect x="154" y="158" width="36" height="4" rx="2"/>
+              </g>
+              <circle class="flow-spark" cx="303" cy="139" r="4"/>
+            </svg>
+            <div class="flow-prompt">
+              <span class="flow-prompt__spark">✦</span>
+              <span>把这几个节点改成青色</span>
+              <span class="flow-prompt__enter">↵</span>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span class="project-index">03</span>
+              <span class="project-status">AI × DESIGN</span>
+            </div>
+            <h3>Next AI Draw.io <small>Scoped Edit</small></h3>
+            <p class="project-tagline">让流程图<span>听懂人话。</span></p>
+            <p class="project-desc">在 draw.io 画布中选中元素，用一句话完成局部修改。对齐、配色、尺寸优先走确定性规则，未命中时交给 DeepSeek，再把操作写回画布。</p>
+            <ul class="tag-list" aria-label="技术栈">
+              <li>Next.js</li><li>Draw.io</li><li>DeepSeek</li><li>Docker</li>
+            </ul>
+            <div class="project-card__footer">
+              <span class="project-lang"><i></i> TypeScript · AI</span>
+              <span class="project-repo">/next-ai-draw-io-scoped <span class="card-arrow">↗</span></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 04 · syl-oneclick-deploy -->
+        <a class="project-card project-card--deploy reveal" style="--accent:#ffd166;--accent2:#ff8a5b;--delay:80ms"
+           data-categories="ai dev" data-title="syl-oneclick-deploy" data-subtitle="把『应该能跑』变成『已经跑通』"
+           data-tech="Python Agent Skill Docker source install deploy.sh doctor verify mirror DevOps 部署"
+           href="https://github.com/1494350447/syl-oneclick-deploy" target="_blank" rel="noopener"
+           aria-label="syl-oneclick-deploy，一键部署 Agent Skill，在 GitHub 查看仓库">
+          <div class="project-card__visual visual-deploy" aria-hidden="true">
+            <div class="deploy-console">
+              <div class="deploy-console__head">
+                <span><i></i> DEPLOY PIPELINE</span>
+                <span>VERIFIED</span>
+              </div>
+              <div class="deploy-steps">
+                <div class="deploy-step is-done"><span>01</span><strong>doctor</strong><em>environment ready</em></div>
+                <div class="deploy-step is-done"><span>02</span><strong>install</strong><em>mirrors locked</em></div>
+                <div class="deploy-step is-done"><span>03</span><strong>up</strong><em>containers alive</em></div>
+                <div class="deploy-step is-hot"><span>04</span><strong>verify</strong><em>smoke passed</em></div>
+              </div>
+            </div>
+            <div class="deploy-stamp"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 6.8"/></svg><span>RUNS<br>FOR REAL</span></div>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span class="project-index">04</span>
+              <span class="project-status">AGENT SKILL × DEVOPS</span>
+            </div>
+            <h3>Syl One-Click Deploy</h3>
+            <p class="project-tagline">把「应该能跑」<span>变成「已经跑通」。</span></p>
+            <p class="project-desc">让 Agent 真正把一个陌生仓库在本机跑起来的技能：优先容器、其次源码，实测后才交付 <code>deploy.sh</code>、环境样例和一份诚实的部署报告。</p>
+            <ul class="tag-list" aria-label="技术栈">
+              <li>Agent Skill</li><li>Python</li><li>Docker</li><li>CN Mirrors</li>
+            </ul>
+            <div class="project-card__footer">
+              <span class="project-lang"><i></i> Python · DevOps</span>
+              <span class="project-repo">/syl-oneclick-deploy <span class="card-arrow">↗</span></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 05 · migration-to-huawei-cloud -->
+        <a class="project-card project-card--cloud reveal" style="--accent:#ff6b8b;--accent2:#ffb05c;--delay:160ms"
+           data-categories="cloud" data-title="Migration to Huawei Cloud" data-subtitle="跨云迁移的账单翻译官"
+           data-tech="Python Agent Skills FinOps AWS Azure Huawei Cloud 账单 资源清单 价格"
+           href="https://github.com/1494350447/migration-to-huawei-cloud" target="_blank" rel="noopener"
+           aria-label="Migration to Huawei Cloud，跨云迁移 Agent Skills，在 GitHub 查看仓库">
+          <div class="project-card__visual visual-cloud" aria-hidden="true">
+            <div class="cloud-source">
+              <span class="cloud-source__label">AWS × AZURE</span>
+              <div class="bill-lines"><i style="width:74%"></i><i style="width:48%"></i><i style="width:63%"></i></div>
+            </div>
+            <div class="cloud-route">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cloud-target">
+              <svg viewBox="0 0 24 24"><path d="M7 18.5h10.2a4 4 0 0 0 .7-7.94A6.3 6.3 0 0 0 5.7 9.2 4.7 4.7 0 0 0 7 18.5Z"/></svg>
+              <div><small>HUAWEI CLOUD</small><strong>LIVE PRICE <em>¥</em></strong></div>
+            </div>
+            <div class="price-bars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:68%"></i><i style="height:54%"></i><i style="height:88%"></i><i style="height:72%"></i></div>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span class="project-index">05</span>
+              <span class="project-status">CLOUD × FINOPS</span>
+            </div>
+            <h3>Migration to Huawei Cloud</h3>
+            <p class="project-tagline">跨云迁移的<span>账单翻译官。</span></p>
+            <p class="project-desc">把 AWS / Azure 的账单导出与资源清单，映射成可复核的华为云迁移清单；再实时查询规格价格，让每一笔迁移成本都有依据。</p>
+            <ul class="tag-list" aria-label="技术栈">
+              <li>Agent Skills</li><li>Python</li><li>Multi-cloud</li><li>FinOps</li>
+            </ul>
+            <div class="project-card__footer">
+              <span class="project-lang"><i></i> Python · Cloud</span>
+              <span class="project-repo">/migration-to-huawei-cloud <span class="card-arrow">↗</span></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 06 · nacos-demo -->
+        <a class="project-card project-card--nacos reveal" style="--accent:#6ce5a0;--accent2:#55c7ff;--delay:0ms"
+           data-categories="cloud" data-title="Nacos Demo" data-subtitle="让微服务彼此找到对方"
+           data-tech="Shell Java Spring Cloud Alibaba Nacos 配置中心 服务发现 负载均衡 微服务"
+           href="https://github.com/1494350447/nacos-demo" target="_blank" rel="noopener"
+           aria-label="Nacos Demo，Spring Cloud 微服务验证工程，在 GitHub 查看仓库">
+          <div class="project-card__visual visual-nacos" aria-hidden="true">
+            <svg viewBox="0 0 500 185" role="presentation">
+              <defs>
+                <radialGradient id="nacos-hub-bg"><stop offset="0" stop-color="#1f6b59"/><stop offset="1" stop-color="#0e2230"/></radialGradient>
+                <filter id="nacos-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+              </defs>
+              <path class="svc-wire" d="M250 92 95 52M250 92l155-40M250 92l-92 52M250 92l96 50"/>
+              <path class="svc-wire svc-wire--live" d="M250 92 95 52M250 92l96 50"/>
+              <circle cx="250" cy="92" r="51" fill="#5ee6a0" opacity=".14" filter="url(#nacos-glow)"/>
+              <g class="svc-hub">
+                <circle cx="250" cy="92" r="42"/>
+                <text x="250" y="88" text-anchor="middle">NACOS</text>
+                <text x="250" y="106" text-anchor="middle" class="svc-small">:8848</text>
+              </g>
+              <g class="svc-box">
+                <rect x="26" y="26" width="136" height="52" rx="13"/>
+                <circle cx="48" cy="52" r="5"/><text x="64" y="48">consumer</text><text x="64" y="64" class="svc-small">demo :8080</text>
+              </g>
+              <g class="svc-box">
+                <rect x="338" y="24" width="136" height="52" rx="13"/>
+                <circle cx="360" cy="50" r="5"/><text x="376" y="46">provider</text><text x="376" y="62" class="svc-small">:8082</text>
+              </g>
+              <g class="svc-box">
+                <rect x="338" y="116" width="136" height="52" rx="13"/>
+                <circle cx="360" cy="142" r="5"/><text x="376" y="138">provider</text><text x="376" y="154" class="svc-small">:8083</text>
+              </g>
+              <g class="svc-box svc-box--accent">
+                <rect x="42" y="116" width="124" height="52" rx="13"/>
+                <circle cx="64" cy="142" r="5"/><text x="80" y="138">负载均衡</text><text x="80" y="154" class="svc-small">round-robin</text>
+              </g>
+              <circle class="svc-pulse svc-pulse--1" r="4"/>
+              <circle class="svc-pulse svc-pulse--2" r="4"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span class="project-index">06</span>
+              <span class="project-status">CLOUD NATIVE</span>
+            </div>
+            <h3>Nacos Demo</h3>
+            <p class="project-tagline">让微服务<span>彼此找到对方。</span></p>
+            <p class="project-desc">Spring Cloud Alibaba + Nacos 的功能验证工程：配置中心、动态刷新、服务注册与发现、服务间调用，以及客户端负载均衡，一条脚本拉起整套环境。</p>
+            <ul class="tag-list" aria-label="技术栈">
+              <li>Spring Cloud</li><li>Nacos</li><li>Java</li><li>Load Balancing</li>
+            </ul>
+            <div class="project-card__footer">
+              <span class="project-lang"><i></i> Shell · Microservices</span>
+              <span class="project-repo">/nacos-demo <span class="card-arrow">↗</span></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 07 · SCFusion_Project -->
+        <a class="project-card project-card--scfusion reveal" style="--accent:#ff72c8;--accent2:#ffb35c;--delay:80ms"
+           data-categories="research" data-title="SCFusion Project" data-subtitle="红外 × 可见光的目标检测实验"
+           data-tech="Python Computer Vision 多模态 红外 可见光 目标检测 SCFusion 论文"
+           href="https://github.com/1494350447/SCFusion_Project" target="_blank" rel="noopener"
+           aria-label="SCFusion Project，红外可见光目标检测研究代码，在 GitHub 查看仓库">
+          <div class="project-card__visual visual-scfusion" aria-hidden="true">
+            <div class="sc-sensor sc-sensor--rgb">
+              <span>RGB</span>
+              <div class="sc-scene sc-scene--rgb"><i></i><i></i><i></i></div>
+              <b></b>
+            </div>
+            <div class="sc-sensor sc-sensor--ir">
+              <span>IR</span>
+              <div class="sc-scene sc-scene--ir"><i></i><i></i><i></i></div>
+              <b></b>
+            </div>
+            <div class="sc-fusion-mark">✦</div>
+            <div class="sc-scanline"></div>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span class="project-index">07</span>
+              <span class="project-status">RESEARCH NOTE</span>
+            </div>
+            <h3>SCFusion <small>Project</small></h3>
+            <p class="project-tagline">两个模态，<span>一双更清楚的眼睛。</span></p>
+            <p class="project-desc">SCFusion 论文的轻量模型骨架与训练 / 测试脚本，探索空间-通道跨频引导融合如何让红外与可见光互相补全。</p>
+            <ul class="tag-list" aria-label="技术栈">
+              <li>Python</li><li>Computer Vision</li><li>Fusion</li>
+            </ul>
+            <div class="project-card__footer">
+              <span class="project-lang"><i></i> Python · Research</span>
+              <span class="project-repo">/SCFusion_Project <span class="card-arrow">↗</span></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 08 · Clawdboard -->
+        <a class="project-card project-card--claw reveal" style="--accent:#69c7ff;--accent2:#9f8cff;--delay:160ms"
+           data-categories="dev" data-title="Clawdboard" data-subtitle="把今天做成一张清爽的清单"
+           data-tech="TypeScript Next.js React Tailwind TodoList 原型 Prototype"
+           href="https://github.com/1494350447/Clawdboard" target="_blank" rel="noopener"
+           aria-label="Clawdboard，Next.js TodoList 原型，在 GitHub 查看仓库">
+          <div class="project-card__visual visual-clawd" aria-hidden="true">
+            <div class="todo-app">
+              <div class="todo-app__rail">
+                <span class="todo-logo">C</span>
+                <i></i><i></i><i></i>
+                <span class="todo-avatar">L</span>
+              </div>
+              <div class="todo-app__main">
+                <div class="todo-app__top"><strong>Today</strong><span>3 tasks</span></div>
+                <div class="todo-row todo-row--done"><span class="todo-check">✓</span><span>Design tokens</span><em>done</em></div>
+                <div class="todo-row"><span class="todo-check"></span><span>Ship tiny experiments</span><em>now</em></div>
+                <div class="todo-row"><span class="todo-check"></span><span>Stay curious</span><em>∞</em></div>
+                <div class="todo-progress"><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span class="project-index">08</span>
+              <span class="project-status">PLAYGROUND</span>
+            </div>
+            <h3>Clawdboard</h3>
+            <p class="project-tagline">把今天做成一张<span>清爽的清单。</span></p>
+            <p class="project-desc">Next.js 16、React 19 与 Tailwind 的 TodoList 原型。两次提交的周末练习，也是我尝试新框架和新美学的一块实验田。</p>
+            <ul class="tag-list" aria-label="技术栈">
+              <li>Next.js 16</li><li>React 19</li><li>Tailwind</li><li>Prototype</li>
+            </ul>
+            <div class="project-card__footer">
+              <span class="project-lang"><i></i> TypeScript · Playground</span>
+              <span class="project-repo">/Clawdboard <span class="card-arrow">↗</span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+      <p class="filter-empty" id="filter-empty" hidden>这个方向上暂时没有项目，换个频道看看。</p>
+    </section>
+
+    <!-- ───────────────────────── RESEARCH ───────────────────────── -->
+    <section class="section lab-section" id="lab" aria-labelledby="lab-title">
+      <div class="lab-panel reveal">
+        <div class="lab-copy">
+          <p class="section-kicker"><span>02</span> RESEARCH ORBIT</p>
+          <h2 id="lab-title">在论文里<br><span class="gradient-text gradient-text--rose">绕轨飞行。</span></h2>
+          <p>除了做产品，我也跟踪多模态检测与跨模态融合。这些是从上游仓库 fork 的研究坐标，算是我在论文地图上留下的航迹。</p>
+          <div class="lab-legend">
+            <span><i class="legend-dot legend-dot--pink"></i> Vision</span>
+            <span><i class="legend-dot legend-dot--blue"></i> Algorithms</span>
+            <span class="lab-coordinate">31°N · 120°E-ish / 7 ORBITS</span>
+          </div>
+        </div>
+        <div class="research-orbit" aria-label="研究与练习仓库">
+          <a class="planet" style="--rot:-3deg;--y:8px;--glow:255,114,200" href="https://github.com/1494350447/CAVER" target="_blank" rel="noopener">
+            <small>R01 · SALIENCY</small><strong>CAVER</strong><span>Cross-modal view-mixed transformer</span>
+          </a>
+          <a class="planet" style="--rot:2deg;--y:-14px;--glow:108,168,255" href="https://github.com/1494350447/UniRGB-IR" target="_blank" rel="noopener">
+            <small>R02 · RGB–IR</small><strong>UniRGB-IR</strong><span>Unified RGB–Infrared research</span>
+          </a>
+          <a class="planet planet--big" style="--rot:-1deg;--y:20px;--glow:180,140,255" href="https://github.com/1494350447/MM-DETR" target="_blank" rel="noopener">
+            <small>R03 · DETECTION</small><strong>MM-DETR</strong><span>Mamba-driven multimodal detection transformer</span>
+          </a>
+          <a class="planet" style="--rot:3deg;--y:-2px;--glow:255,170,92" href="https://github.com/1494350447/DEYOLO" target="_blank" rel="noopener">
+            <small>R04 · CROSS-MODAL</small><strong>DEYOLO</strong><span>Dual-feature-enhancement YOLO</span>
+          </a>
+          <a class="planet planet--sm" style="--rot:-2deg;--y:5px;--glow:108,229,160" href="https://github.com/1494350447/DAMSDet" target="_blank" rel="noopener">
+            <small>R05 · DETR</small><strong>DAMSDet</strong><span>Detection transformer exploration</span>
+          </a>
+          <a class="planet planet--sm" style="--rot:2deg;--y:-12px;--glow:255,107,139" href="https://github.com/1494350447/RF-Diffusion" target="_blank" rel="noopener">
+            <small>R06 · RF</small><strong>RF-Diffusion</strong><span>Wireless research code</span>
+          </a>
+          <a class="planet planet--sm" style="--rot:-3deg;--y:16px;--glow:108,199,255" href="https://github.com/1494350447/leetcode" target="_blank" rel="noopener">
+            <small>R07 · PRACTICE</small><strong>LeetCode</strong><span>Algorithms, one problem at a time</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── SIGNAL / ABOUT ───────────────────────── -->
+    <section class="section signal-section" id="signal" aria-labelledby="signal-title">
+      <div class="section-heading reveal">
+        <div class="section-heading__copy">
+          <p class="section-kicker"><span>03</span> OPERATING SYSTEM</p>
+          <h2 id="signal-title">我的<span class="gradient-text gradient-text--mint">构建方式</span><small>/ HOW I SHIP</small></h2>
+          <p class="section-lead">一点产品直觉，一点工程洁癖，再加上对「它真的跑起来了吗」的执念。</p>
+        </div>
+      </div>
+
+      <div class="signal-grid">
+        <article class="signal-card signal-manifesto reveal" style="--accent:#77a7ff;--delay:0ms">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>先让它<span>真正跑起来</span>，<br>再让它变得<span>优雅</span>。</blockquote>
+          <p>从多模态检测论文到 AI Agent 工具，我偏爱那些能摸得着的结果：一条装得上的命令、一个跑得通的流程、一块克制的界面。</p>
+          <div class="signature">
+            <span class="signature__avatar">L</span>
+            <div><strong>Lina</strong><small>Builder · Researcher · Night shipper</small></div>
+            <span class="signature__badge"><i></i> BUILDING IN PUBLIC</span>
+          </div>
+        </article>
+
+        <article class="signal-card signal-stack reveal" style="--accent:#5ef2c2;--delay:100ms">
+          <div class="signal-card__head"><span>TOOLBOX</span><small>DAILY DRIVERS</small></div>
+          <div class="skill-cloud" aria-label="常用技术和工具">
+            <span class="skill-cloud__item skill-cloud__item--lg">TypeScript</span>
+            <span class="skill-cloud__item">Electron</span>
+            <span class="skill-cloud__item">Python</span>
+            <span class="skill-cloud__item skill-cloud__item--hot">Agent Skills</span>
+            <span class="skill-cloud__item">Docker</span>
+            <span class="skill-cloud__item">Next.js</span>
+            <span class="skill-cloud__item">Spring Cloud</span>
+            <span class="skill-cloud__item skill-cloud__item--lg">DeepSeek</span>
+            <span class="skill-cloud__item">Bash</span>
+            <span class="skill-cloud__item">Nacos</span>
+            <span class="skill-cloud__item">Computer Vision</span>
+            <span class="skill-cloud__item">Linux</span>
+          </div>
+          <div class="stack-note"><span class="status-dot"></span>当前常驻：AI 工具 × 本地优先 × 自动化</div>
+        </article>
+
+        <article class="signal-card signal-timeline reveal" style="--accent:#ffb05c;--delay:180ms">
+          <div class="signal-card__head"><span>SHIPPING LOG</span><small>2024 → NOW</small></div>
+          <ol class="timeline">
+            <li><time>2024</time><div><strong>Visual research</strong><span>多模态显著性、目标检测论文复现与 fork。</span></div></li>
+            <li><time>2025</time><div><strong>Cloud native</strong><span>Nacos 服务治理、微服务调用与负载均衡实验。</span></div></li>
+            <li><time>2026</time><div><strong>Agentic tools</strong><span>聚焦 AI CLI、Agent Skills、桌面副驾与真实部署。</span></div></li>
+          </ol>
+          <div class="log-footer"><span>LAST SHIP</span><strong>install-ai-cli · Dec 2026</strong></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────────────────── FOOTER ───────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-cta reveal">
+      <div class="footer-cta__copy">
+        <p class="section-kicker"><span>04</span> SIGNAL RECEIVED?</p>
+        <h2>有一个<span class="gradient-text">有趣的想法？</span><br>一起把它做出来。</h2>
+        <a class="btn btn--primary footer-cta__btn" href="https://github.com/1494350447" target="_blank" rel="noopener">
+          <span>来 GitHub 找我</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+      <div class="footer-constellation" aria-hidden="true">
+        <div class="footer-orbit footer-orbit--one"><i></i></div>
+        <div class="footer-orbit footer-orbit--two"><i></i></div>
+        <div class="footer-orbit footer-orbit--three"><i></i></div>
+        <span class="footer-star footer-star--one">✦</span>
+        <span class="footer-star footer-star--two">✧</span>
+        <span class="footer-star footer-star--three">✦</span>
+        <div class="footer-orb"><span>L</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lina · Project Atlas</span>
+      <span class="footer-bottom__center">Built with vanilla HTML, CSS &amp; JS <i>✦</i> Hosted on GitHub Pages</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <!-- ───────────────────────── COMMAND PALETTE ───────────────────────── -->
+  <div class="palette" id="palette" aria-hidden="true">
+    <div class="palette__backdrop" data-palette-close></div>
+    <div class="palette__dialog" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <h2 class="sr-only" id="palette-title">快速导航</h2>
+      <div class="palette__search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="palette-input" type="text" placeholder="搜索项目、技术栈或章节…" autocomplete="off" spellcheck="false" role="combobox" aria-label="搜索项目、技术栈或章节" aria-controls="palette-list" aria-expanded="true" aria-autocomplete="list">
+        <button class="palette__esc" type="button" data-palette-close aria-label="关闭快速导航">ESC</button>
+      </div>
+      <div class="palette__body">
+        <p class="palette__label" id="palette-label">导航 / NAVIGATE</p>
+        <ul class="palette__list" id="palette-list" role="listbox" aria-labelledby="palette-label"></ul>
+        <div class="palette__empty" id="palette-empty" hidden>
+          <span>✧</span>
+          <p>没有找到匹配项</p>
+          <small>试试 “AI”、“Docker” 或 “部署”</small>
+        </div>
+      </div>
+      <div class="palette__footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+        <span class="palette__brand">ATLAS / COMMAND</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
